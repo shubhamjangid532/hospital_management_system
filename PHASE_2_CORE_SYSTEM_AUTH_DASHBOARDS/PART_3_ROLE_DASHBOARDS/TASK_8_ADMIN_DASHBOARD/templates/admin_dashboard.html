@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Admin Dashboard</h1>
+<p>Welcome, {{ current_user.username }}!</p>
+
+<div style="margin: 30px 0;">
+    <h2>Quick Actions</h2>
+    <a href="{{ url_for('create_hospital') }}" style="display: inline-block; padding: 10px 20px; background: #2c3e50; color: white; text-decoration: none; margin-right: 10px;">Create Hospital</a>
+    <a href="{{ url_for('create_staff') }}" style="display: inline-block; padding: 10px 20px; background: #2c3e50; color: white; text-decoration: none; margin-right: 10px;">Create Staff</a>
+    <a href="{{ url_for('assign_staff') }}" style="display: inline-block; padding: 10px 20px; background: #2c3e50; color: white; text-decoration: none;">Assign Staff</a>
+</div>
+
+<div style="margin: 30px 0;">
+    <h2>Hospitals</h2>
+    {% if hospitals %}
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: #f0f0f0;">
+                    <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Name</th>
+                    <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Address</th>
+                    <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Phone</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for hospital in hospitals %}
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ hospital.name }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ hospital.address or '-' }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ hospital.phone or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No hospitals found.</p>
+    {% endif %}
+</div>
+
+<div style="margin: 30px 0;">
+    <h2>Staff Assignments</h2>
+    {% if assignments %}
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: #f0f0f0;">
+                    <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Staff</th>
+                    <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Hospital</th>
+                    <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Module</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for assignment in assignments %}
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ assignment.staff_name }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ assignment.hospital_name }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ assignment.module }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No staff assignments found.</p>
+    {% endif %}
+</div>
+{% endblock %}
+

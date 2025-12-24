@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Staff Dashboard{% endblock %}
+
+{% block content %}
+<h1>Staff Dashboard</h1>
+<p>Welcome, {{ current_user.username }}! You have staff access.</p>
+<p>This page is protected and accessible to staff and admin users.</p>
+{% endblock %}
+

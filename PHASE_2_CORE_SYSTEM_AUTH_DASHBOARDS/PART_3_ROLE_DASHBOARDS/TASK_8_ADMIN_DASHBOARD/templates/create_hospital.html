@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Create Hospital{% endblock %}
+
+{% block content %}
+<h1>Create Hospital</h1>
+<a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+
+<form method="POST" style="max-width: 500px; margin-top: 20px;">
+    <div style="margin-bottom: 15px;">
+        <label for="name">Hospital Name:</label>
+        <input type="text" id="name" name="name" value="{{ name or '' }}" required style="width: 100%; padding: 8px; margin-top: 5px;">
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label for="address">Address:</label>
+        <textarea id="address" name="address" style="width: 100%; padding: 8px; margin-top: 5px;">{{ address or '' }}</textarea>
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label for="phone">Phone:</label>
+        <input type="text" id="phone" name="phone" value="{{ phone or '' }}" style="width: 100%; padding: 8px; margin-top: 5px;">
+    </div>
+    <button type="submit" style="padding: 10px 20px; background: #2c3e50; color: white; border: none; cursor: pointer;">Create Hospital</button>
+</form>
+{% endblock %}
+

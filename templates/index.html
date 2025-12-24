@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px 0;">
+    <h1>Hospital Management System</h1>
+    <p style="font-size: 1.2em; margin: 30px 0;">Welcome to the Hospital Management System</p>
+    {% if not current_user.is_authenticated %}
+    <div style="margin-top: 30px;">
+        <a href="{{ url_for('auth.login') }}" class="button" style="margin-right: 15px;">Login</a>
+        <a href="{{ url_for('auth.register') }}" class="button">Register</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+

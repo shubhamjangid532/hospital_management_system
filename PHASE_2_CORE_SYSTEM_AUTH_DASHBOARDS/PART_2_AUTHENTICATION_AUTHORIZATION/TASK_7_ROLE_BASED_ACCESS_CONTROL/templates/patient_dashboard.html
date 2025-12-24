@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Dashboard{% endblock %}
+
+{% block content %}
+<h1>Patient Dashboard</h1>
+<p>Welcome, {{ current_user.username }}! You have patient access.</p>
+<p>This page is protected and accessible to patient and admin users.</p>
+{% endblock %}
+

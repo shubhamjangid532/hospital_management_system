@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Hospital Management System</h1>
+{% if current_user.is_authenticated %}
+    <p>Welcome, {{ current_user.username }}! You are logged in as {{ current_user.role }}.</p>
+    <p>Access your dashboard:</p>
+    <ul>
+        {% if current_user.role == 'admin' %}
+            <li><a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a></li>
+        {% elif current_user.role == 'staff' %}
+            <li><a href="{{ url_for('staff_dashboard') }}">Staff Dashboard</a></li>
+        {% elif current_user.role == 'patient' %}
+            <li><a href="{{ url_for('patient_dashboard') }}">Patient Dashboard</a></li>
+        {% endif %}
+    </ul>
+{% else %}
+    <p>Please <a href="{{ url_for('login') }}">login</a> or <a href="{{ url_for('register') }}">register</a> to continue.</p>
+{% endif %}
+{% endblock %}
+

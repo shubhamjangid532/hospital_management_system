@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Book Appointment{% endblock %}
+
+{% block content %}
+<h1>Book Appointment</h1>
+<a href="{{ url_for('patient_dashboard') }}">Back to Dashboard</a>
+
+<form method="POST" style="max-width: 500px; margin-top: 20px;">
+    <div style="margin-bottom: 15px;">
+        <label for="hospital_id">Hospital:</label>
+        <select id="hospital_id" name="hospital_id" required style="width: 100%; padding: 8px; margin-top: 5px;">
+            <option value="">Select Hospital</option>
+            {% for hospital in hospitals %}
+            <option value="{{ hospital.id }}">{{ hospital.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label for="staff_id">Doctor/Staff:</label>
+        <select id="staff_id" name="staff_id" required style="width: 100%; padding: 8px; margin-top: 5px;">
+            <option value="">Select Staff</option>
+            {% for staff in staff_members %}
+            <option value="{{ staff.id }}">{{ staff.username }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label for="appointment_date">Appointment Date & Time:</label>
+        <input type="datetime-local" id="appointment_date" name="appointment_date" required style="width: 100%; padding: 8px; margin-top: 5px;">
+    </div>
+    <button type="submit" style="padding: 10px 20px; background: #2c3e50; color: white; border: none; cursor: pointer;">Book Appointment</button>
+</form>
+{% endblock %}
+

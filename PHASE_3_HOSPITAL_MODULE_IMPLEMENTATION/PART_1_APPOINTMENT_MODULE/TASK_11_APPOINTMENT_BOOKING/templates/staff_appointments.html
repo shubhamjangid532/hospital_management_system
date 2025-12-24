@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}My Appointments{% endblock %}
+
+{% block content %}
+<h1>My Appointments</h1>
+
+{% if appointments %}
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background: #f0f0f0;">
+                <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Patient</th>
+                <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Hospital</th>
+                <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Date</th>
+                <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Status</th>
+                <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for appointment in appointments %}
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ddd;">{{ appointment.patient_name }}</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">{{ appointment.hospital_name }}</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">{{ appointment.appointment_date }}</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">{{ appointment.status }}</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">
+                    <form method="POST" action="{{ url_for('update_status', appointment_id=appointment.id) }}" style="display: inline;">
+                        <select name="status" style="padding: 5px;">
+                            <option value="scheduled" {% if appointment.status == 'scheduled' %}selected{% endif %}>Scheduled</option>
+                            <option value="completed" {% if appointment.status == 'completed' %}selected{% endif %}>Completed</option>
+                            <option value="cancelled" {% if appointment.status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+                        </select>
+                        <button type="submit" style="padding: 5px 10px; background: #2c3e50; color: white; border: none; cursor: pointer; margin-left: 5px;">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No appointments found.</p>
+{% endif %}
+{% endblock %}
+

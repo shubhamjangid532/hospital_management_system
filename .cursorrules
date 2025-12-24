@@ -1,0 +1,215 @@
+# Cursor Rules for Hospital Management System
+# This file provides context and guidelines for AI assistance in Cursor IDE
+
+## Project Overview
+This is a Flask-based Hospital Management System with role-based access control (RBAC). The system manages hospitals, staff, patients, appointments, consultations, and lab tests.
+
+## Tech Stack
+- **Backend**: Flask 3.0.0
+- **Database**: MySQL (via PyMySQL)
+- **Authentication**: Flask-Login
+- **Testing**: pytest, Playwright
+- **Frontend**: HTML, CSS, JavaScript (vanilla)
+
+## Project Structure
+```
+hospital_management_system/
+├── app.py                 # Main application entry point
+├── config.py             # Configuration settings
+├── extensions.py         # Flask extensions initialization
+├── models/               # Database models
+├── routes/               # Route blueprints (auth, admin, patient, staff)
+├── templates/            # Jinja2 HTML templates
+├── static/               # Static files (CSS, JS)
+├── utils/                # Utility functions (permissions, validators)
+└── tests/                # Test suites (pytest + Playwright)
+```
+
+## Code Style & Conventions
+
+### Python Code
+- Follow PEP 8 style guidelines
+- Use type hints where appropriate
+- Maximum line length: 100 characters
+- Use descriptive variable and function names
+- Add docstrings for classes and functions
+- Use f-strings for string formatting
+
+### Flask Conventions
+- Use Blueprints for route organization
+- Blueprint naming: `{module}_bp` (e.g., `auth_bp`, `admin_bp`)
+- Route decorators: `@{blueprint}.route('/path')`
+- Use `url_for('blueprint.endpoint')` for URL generation
+- Template folder structure matches blueprint structure
+
+### Database Models
+- Models are in `models/` directory
+- Each model is a separate file
+- Use PyMySQL for database connections
+- Always close database connections
+- Use context managers (`with conn.cursor()`) when possible
+- Handle database errors gracefully
+
+### Authentication & Authorization
+- Use Flask-Login for session management
+- Role-based access control via decorators in `utils/permissions.py`
+- Decorators: `@admin_required`, `@staff_required`, `@patient_required`
+- Always check authentication before role checks
+
+### Error Handling
+- Use Flask's flash messages for user feedback
+- Flash message categories: 'success', 'danger', 'warning', 'info'
+- Handle database errors with try/except blocks
+- Return appropriate HTTP status codes
+
+### Testing
+- Write tests for all new features
+- Use pytest for unit/integration tests
+- Use Playwright for E2E tests
+- Test files: `test_{module}.py`
+- Test classes: `Test{Module}Routes`
+- Use fixtures from `conftest.py` for common setup
+- Skip tests that require database if DB unavailable
+
+## File Naming Conventions
+- Python files: `snake_case.py`
+- Template files: `snake_case.html`
+- Test files: `test_{module}.py`
+- Blueprint files: `{module}.py` in routes/
+
+## Import Organization
+1. Standard library imports
+2. Third-party imports (Flask, etc.)
+3. Local application imports
+4. Separate groups with blank lines
+
+Example:
+```python
+import os
+from flask import Flask, render_template, request
+from flask_login import login_required
+
+from models.user import User
+from utils.permissions import admin_required
+```
+
+## Route Patterns
+- Authentication routes: `/login`, `/register`, `/logout`
+- Admin routes: `/admin/{action}`
+- Patient routes: `/patient/{action}`
+- Staff routes: `/staff/{action}`
+- Use RESTful conventions where applicable
+
+## Template Conventions
+- Extend `base.html` for all pages
+- Use Jinja2 template inheritance
+- Block names: `title`, `content`
+- Use `url_for()` for all internal links
+- Include CSRF protection when needed
+
+## Security Best Practices
+- Never commit `.env` files
+- Use environment variables for sensitive data
+- Hash passwords with werkzeug.security
+- Validate all user inputs
+- Use parameterized queries for database operations
+- Sanitize user input before rendering in templates
+
+## Database Conventions
+- Use transactions for multi-step operations
+- Always validate data before database operations
+- Use prepared statements (parameterized queries)
+- Handle connection errors gracefully
+- Close connections in finally blocks
+
+## Testing Guidelines
+- Test happy paths and error cases
+- Test authentication and authorization
+- Test form validation
+- Use fixtures for common test data
+- Mock external dependencies when appropriate
+- E2E tests should be in `tests/e2e/`
+
+## Common Patterns
+
+### Creating a New Route
+```python
+from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask_login import login_required, current_user
+from utils.permissions import {role}_required
+
+{module}_bp = Blueprint('{module}', __name__)
+
+@{module}_bp.route('/{module}/action')
+@login_required
+@{role}_required
+def action():
+    # Implementation
+    return render_template('{module}/template.html')
+```
+
+### Database Query Pattern
+```python
+import pymysql
+from config import Config
+
+conn = pymysql.connect(
+    host=Config.MYSQL_HOST,
+    port=Config.MYSQL_PORT,
+    user=Config.MYSQL_USER,
+    password=Config.MYSQL_PASSWORD,
+    database=Config.MYSQL_DATABASE
+)
+try:
+    with conn.cursor(pymysql.cursors.DictCursor) as cursor:
+        cursor.execute("SELECT * FROM table WHERE id = %s", (id,))
+        result = cursor.fetchone()
+    conn.commit()
+finally:
+    conn.close()
+```
+
+## When Adding New Features
+1. Create model in `models/` if needed
+2. Add routes in appropriate blueprint
+3. Create templates in `templates/{module}/`
+4. Add tests in `tests/test_{module}.py`
+5. Update permissions if new roles needed
+6. Update README.md with new endpoints
+7. Add validation in `utils/validators.py` if needed
+
+## Code Review Checklist
+- [ ] Follows PEP 8 style
+- [ ] Has proper error handling
+- [ ] Includes input validation
+- [ ] Uses appropriate HTTP methods
+- [ ] Has tests written
+- [ ] No hardcoded credentials
+- [ ] Proper use of flash messages
+- [ ] Database connections properly closed
+- [ ] URL endpoints use correct blueprint names
+
+## Common Issues to Avoid
+- Don't use `url_for('login')` - use `url_for('auth.login')`
+- Don't forget to close database connections
+- Don't commit sensitive data to git
+- Don't skip input validation
+- Don't use raw SQL without parameterization
+- Don't forget to handle database errors
+
+## Future Project Adaptation
+When using this file in a new project:
+1. Update "Project Overview" section
+2. Adjust "Tech Stack" if different
+3. Modify "Project Structure" to match new structure
+4. Keep code style and conventions sections
+5. Update patterns and examples as needed
+6. Remove project-specific details
+
+## Notes
+- Port: 5001 (5000 is used by macOS AirPlay)
+- Test database: `hospital_db_test`
+- Main database: `hospital_db`
+- All routes require authentication unless explicitly public
+- Use environment variables for configuration
+

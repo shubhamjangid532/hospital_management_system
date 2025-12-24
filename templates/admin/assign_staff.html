@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Assign Staff{% endblock %}
+
+{% block content %}
+<h1>Assign Staff to Hospital</h1>
+<form method="POST" style="max-width: 500px;">
+    <div style="margin-bottom: 15px;">
+        <label for="staff_id">Staff Member:</label>
+        <select id="staff_id" name="staff_id" required style="width: 100%; padding: 8px; margin-top: 5px;">
+            <option value="">Select Staff</option>
+            {% for staff in staff_members %}
+            <option value="{{ staff.id }}">{{ staff.username }} ({{ staff.email }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label for="hospital_id">Hospital:</label>
+        <select id="hospital_id" name="hospital_id" required style="width: 100%; padding: 8px; margin-top: 5px;">
+            <option value="">Select Hospital</option>
+            {% for hospital in hospitals %}
+            <option value="{{ hospital.id }}">{{ hospital.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label for="module">Module:</label>
+        <select id="module" name="module" required style="width: 100%; padding: 8px; margin-top: 5px;">
+            <option value="">Select Module</option>
+            <option value="appointment">Appointment</option>
+            <option value="consultation">Consultation</option>
+            <option value="lab">Lab</option>
+        </select>
+    </div>
+    <button type="submit" style="padding: 10px 20px; background: #2c3e50; color: white; border: none; cursor: pointer;">Assign Staff</button>
+    <a href="{{ url_for('admin.dashboard') }}" style="margin-left: 10px;">Cancel</a>
+</form>
+{% endblock %}
+

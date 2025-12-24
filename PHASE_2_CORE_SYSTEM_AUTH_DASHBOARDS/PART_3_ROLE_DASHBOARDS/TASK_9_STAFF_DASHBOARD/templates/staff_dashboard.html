@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Staff Dashboard</h1>
+<p>Welcome, {{ current_user.username }}!</p>
+
+<div style="margin: 30px 0;">
+    <h2>My Assignments</h2>
+    {% if assignments %}
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: #f0f0f0;">
+                    <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Hospital</th>
+                    <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Module</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for assignment in assignments %}
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ assignment.hospital_name }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ assignment.module }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No assignments found.</p>
+    {% endif %}
+</div>
+
+<div style="margin: 30px 0;">
+    <h2>My Appointments</h2>
+    <a href="{{ url_for('appointments') }}" style="display: inline-block; padding: 10px 20px; background: #2c3e50; color: white; text-decoration: none;">View All Appointments</a>
+    {% if appointments %}
+        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+            <thead>
+                <tr style="background: #f0f0f0;">
+                    <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Patient</th>
+                    <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Date</th>
+                    <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Status</th>
+                    <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments[:5] %}
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ appointment.patient_name }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ appointment.appointment_date }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ appointment.status }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">
+                        <a href="{{ url_for('add_consultation', appointment_id=appointment.id) }}">Add Consultation</a> |
+                        <a href="{{ url_for('update_lab', appointment_id=appointment.id) }}">Lab</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No appointments found.</p>
+    {% endif %}
+</div>
+{% endblock %}
+

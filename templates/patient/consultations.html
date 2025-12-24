@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}My Consultations{% endblock %}
+
+{% block content %}
+<h1>My Consultations</h1>
+<a href="{{ url_for('patient.dashboard') }}">Back to Dashboard</a>
+
+{% if consultations %}
+    {% for consultation in consultations %}
+    <div style="border: 1px solid #ddd; padding: 20px; margin: 20px 0;">
+        <h3>Consultation - {{ consultation.created_at }}</h3>
+        <p><strong>Hospital:</strong> {{ consultation.hospital_name }}</p>
+        <p><strong>Doctor:</strong> {{ consultation.staff_name }}</p>
+        <p><strong>Diagnosis:</strong> {{ consultation.diagnosis }}</p>
+        {% if consultation.prescription %}
+        <p><strong>Prescription:</strong> {{ consultation.prescription }}</p>
+        {% endif %}
+        {% if consultation.notes %}
+        <p><strong>Notes:</strong> {{ consultation.notes }}</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+{% else %}
+    <p>No consultations found.</p>
+{% endif %}
+{% endblock %}
+
